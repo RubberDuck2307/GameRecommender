@@ -1,5 +1,9 @@
 /.venv/
 /.idea/
+/data/reviews_extanded/
+/.gitignore
+/data/game_vectors_expanded.csv
+/data/game_vectors.csv
 
 # raw UCSD Steam dataset (553 MB, 78 MB as .gz): put it at the repository root to rebuild the data
 /australian_users_items.json
@@ -19,3 +23,4 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+/data/steam_genres/
