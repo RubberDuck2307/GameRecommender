@@ -1,0 +1,15 @@
+70912 players, 10978 games, 3189913 (player, played game) pairs
+Validation players per slice: 2-4: 500, 5-9: 500, 10-19: 500, 20-49: 500, 50-: 500
+
+w = count, MIN_GAMES = 2: 56 (λ, k) in 39 s; best w = count, MIN_GAMES = 2, λ = 15, k = 200: nrecall 0.358
+w = count, MIN_GAMES = 3: 56 (λ, k) in 35 s; best w = count, MIN_GAMES = 3, λ = 20, k = 200: nrecall 0.359
+w = count, MIN_GAMES = 5: 56 (λ, k) in 35 s; best w = count, MIN_GAMES = 5, λ = 15, k = 200: nrecall 0.359
+w = count, MIN_GAMES = 10: 56 (λ, k) in 34 s; best w = count, MIN_GAMES = 10, λ = 5, k = 200: nrecall 0.357
+w = idf, MIN_GAMES = 2: 56 (λ, k) in 35 s; best w = idf, MIN_GAMES = 2, λ = 2, k = 300: nrecall 0.360
+w = idf, MIN_GAMES = 3: 56 (λ, k) in 36 s; best w = idf, MIN_GAMES = 3, λ = 2, k = 300: nrecall 0.362
+w = idf, MIN_GAMES = 5: 56 (λ, k) in 35 s; best w = idf, MIN_GAMES = 5, λ = 0, k = 300: nrecall 0.363
+w = idf, MIN_GAMES = 10: 56 (λ, k) in 35 s; best w = idf, MIN_GAMES = 10, λ = 0, k = 150: nrecall 0.360
+
+Results sheet written to C:\Users\kodja\Documents\DTU\computational_tools_for_data_science\GameRecommender\collaborative_filtering\similar_items\reports\tune_model.md
+Selected: w = idf, MIN_GAMES = 5, λ = 0, k = 300 (mean normalized hit-rate 0.363 ± 0.014)
+Results saved to collaborative_filtering/similar_items/reports/tune_model.csv

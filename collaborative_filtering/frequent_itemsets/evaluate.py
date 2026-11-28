@@ -1,12 +1,12 @@
 """Offline evaluation of the association-rule recommender, with the shared protocol of the project.
 
-Protocol: the one of simple_user_user/evaluate.py, reused directly (holdout_split), so with the same seed the
+Protocol: the one of similar_items/evaluate.py, reused directly (holdout_split), so with the same seed the
 SAME players and the SAME hidden games are used as for the LSH user-user model:
   - n players are drawn per slice of library size (2-4, 5-9, 10-19, 20-49, 50+ played games); a share `hide`
     of their played games is hidden (at least 1) and removed from the data before the model is built
     (the rules are mined on this training matrix, so they never see the hidden games);
   - N_RECS games are recommended; a hit = a recommended game that was hidden.
-Data: association_rules/data/steam_played_clean.npz (association_rules/prepare_data_clean.py: played games, cleaned).
+Data: collaborative_filtering/data/steam_played.npz (data_preparation/prepare_data.py: played games, cleaned).
 
 Metrics. For one player: n recommended games, H = set of hidden games, h = number of hits.
 Each metric is averaged over the players of a slice; "mean" = unweighted mean over the slices.
@@ -20,9 +20,9 @@ Each metric is averaged over the players of a slice; "mean" = unweighted mean ov
   diversity           = number of distinct games recommended to the players of the slice
   mean popularity     = mean share of players who played the recommended games (lower = less mainstream)
 
-Usage: python association_rules/evaluate.py                                (alpha = 0.8, test players, seed 0)
-       python association_rules/evaluate.py --alpha 0 0.8 1 interest --no-fill
-A results sheet is written to association_rules/reports/evaluate.md (--report to change it).
+Usage: python collaborative_filtering/frequent_itemsets/evaluate.py                                (alpha = 0.8, test players, seed 0)
+       python collaborative_filtering/frequent_itemsets/evaluate.py --alpha 0 0.8 1 interest --no-fill
+A results sheet is written to frequent_itemsets/reports/evaluate.md (--report to change it).
 """
 import argparse
 import csv
@@ -39,16 +39,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from association_rules.model import (ALPHA, MAX_K, MIN_CONF, MIN_LIFT, MIN_SUPPORT, N_RECS,  # noqa: E402
+from frequent_itemsets.model import (ALPHA, MAX_K, MIN_CONF, MIN_LIFT, MIN_SUPPORT, N_RECS,  # noqa: E402
                                      PopularRecommender, RulesRecommender)
 
-# ---- the cleaned data (association_rules/data, written by prepare_data_clean.py) ------------------------
-CLEAN_DATA = HERE / "data" / "steam_played_clean.npz"
-GAMES = HERE / "data" / "steam_games_clean.tsv"
+# ---- the cleaned data, shared with similar_items/ (collaborative_filtering/data, data_preparation/) -------
+from data_preparation.dataset import DATA as CLEAN_DATA, GAMES  # noqa: E402
 
-# ---- the LSH folder: LSH user-user model and shared evaluation protocol ---------------------------------
-LSH_DIR = next((p for p in [ROOT / "simple_user_user", ROOT / "project" / "simple_user_user"] if p.exists()),
-               ROOT / "simple_user_user")
+# ---- the LSH folder (similar_items/): LSH user-user model and shared evaluation protocol --------------
+LSH_DIR = HERE.parent / "similar_items"
 
 
 def _load(name, path):
@@ -62,7 +60,7 @@ def _load(name, path):
     return mod
 
 
-# simple_user_user/evaluate.py does "from model import ...": its model.py is registered under that name first
+# similar_items/evaluate.py does "from model import ...": its model.py is registered under that name first
 _lsh_model = _load("model", LSH_DIR / "model.py")
 _lsh_eval = _load("lsh_evaluate", LSH_DIR / "evaluate.py")
 lsh = SimpleNamespace(load_data=_lsh_model.load_data, load_names=_lsh_model.load_names, top_n=_lsh_model.top_n,
@@ -156,10 +154,10 @@ def print_table(rows, n):
 def write_report(path, args, samples, rows, info):
     L = ["# Association-rule recommender: offline evaluation", "",
          f"Generated on {datetime.now():%Y-%m-%d %H:%M}.", "", "## Setup", "",
-         f"- data: {Path(args.data).name} (all players; played games, cleaned by prepare_data_clean.py)",
+         f"- data: {Path(args.data).name} (all players; played games, cleaned by data_preparation/prepare_data.py)",
          "- players evaluated per slice: " + ", ".join(f"{k}: {len(v)}" for k, v in samples.items()),
          f"- {args.hide:.0%} of each evaluated player's played games are hidden (at least 1) and removed from the "
-         f"data before the rules are mined; same draws as simple_user_user/evaluate.py (seed {args.seed})",
+         f"data before the rules are mined; same draws as similar_items/evaluate.py (seed {args.seed})",
          f"- {args.n} recommendations per player; a hit = a recommended game that was hidden",
          f"- rules: {info}", "",
          "## Metrics", "",

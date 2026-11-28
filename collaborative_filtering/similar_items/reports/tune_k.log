@@ -1,0 +1,8 @@
+70912 players, 10978 games, 3189913 (player, played game) pairs
+Validation players per slice: 2-4: 500, 5-9: 500, 10-19: 500, 20-49: 500, 50-: 500
+
+w = idf, MIN_GAMES = 3: 10 (λ, k) in 76 s; best w = idf, MIN_GAMES = 3, λ = 7.5, k = 500: nrecall 0.360
+
+Results sheet written to collaborative_filtering/similar_items/reports/tune_k.md
+Selected: w = idf, MIN_GAMES = 3, λ = 7.5, k = 500 (mean normalized hit-rate 0.360 ± 0.014)
+Results saved to collaborative_filtering/similar_items/reports/tune_k.csv

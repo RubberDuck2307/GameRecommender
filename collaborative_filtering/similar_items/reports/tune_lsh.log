@@ -1,0 +1,29 @@
+70912 players; model: w = idf, λ = 7.5, k = 200, MIN_GAMES = 3; queries per slice: 2-4: 200, 5-9: 200, 10-19: 200, 20-49: 200, 50-: 200
+  LSH 60 hashes, 60 bands x 1 rows, max bucket 5000: build 1.8 s, query 15.23 ms
+  LSH 60 hashes, 30 bands x 2 rows, max bucket 5000: build 1.5 s, query 1.60 ms
+  LSH 60 hashes, 20 bands x 3 rows, max bucket 5000: build 1.4 s, query 0.61 ms
+  LSH 120 hashes, 120 bands x 1 rows, max bucket 5000: build 2.8 s, query 20.34 ms
+  LSH 120 hashes, 60 bands x 2 rows, max bucket 5000: build 2.5 s, query 3.43 ms
+  LSH 120 hashes, 40 bands x 3 rows, max bucket 5000: build 2.3 s, query 0.96 ms
+  LSH 120 hashes, 30 bands x 4 rows, max bucket 5000: build 2.4 s, query 0.58 ms
+  LSH 240 hashes, 120 bands x 2 rows, max bucket 5000: build 5.0 s, query 6.33 ms
+  LSH 240 hashes, 80 bands x 3 rows, max bucket 5000: build 4.7 s, query 1.57 ms
+  LSH 240 hashes, 60 bands x 4 rows, max bucket 5000: build 4.4 s, query 1.40 ms
+
+  configuration                                         recall  min sl.    hit   cands  query ms  total s
+  exact (brute force)                                   100.0%   100.0%  0.659   46787      8.61      588  <== selected
+  LSH 60 hashes, 60 bands x 1 rows, max bucket 5000      99.3%    98.8%  0.658   18534     15.23     1041
+  LSH 60 hashes, 30 bands x 2 rows, max bucket 5000      46.8%    34.6%  0.642    1406      1.60      111
+  LSH 60 hashes, 20 bands x 3 rows, max bucket 5000       9.0%     3.6%  0.503      68      0.61       43
+  LSH 120 hashes, 120 bands x 1 rows, max bucket 5000    99.9%    99.8%  0.659   24205     20.34     1391
+  LSH 120 hashes, 60 bands x 2 rows, max bucket 5000     70.6%    62.9%  0.649    3185      3.43      237
+  LSH 120 hashes, 40 bands x 3 rows, max bucket 5000     19.1%    10.7%  0.588     251      0.96       68
+  LSH 120 hashes, 30 bands x 4 rows, max bucket 5000      4.6%     1.2%  0.351      22      0.58       42
+  LSH 240 hashes, 120 bands x 2 rows, max bucket 5000    87.3%    83.9%  0.658    5819      6.33      437  (current)
+  LSH 240 hashes, 80 bands x 3 rows, max bucket 5000     29.9%    19.3%  0.621     491      1.57      112
+  LSH 240 hashes, 60 bands x 4 rows, max bucket 5000      7.2%     2.0%  0.457      37      1.40      100
+
+  Selected: exact (brute force) -> fastest of the 3 configurations with recall@k >= 90.0% in every slice
+
+Results sheet written to C:\Users\kodja\Documents\DTU\computational_tools_for_data_science\GameRecommender\collaborative_filtering\similar_items\reports\tune_lsh.md
+Results saved to collaborative_filtering/similar_items/reports/tune_lsh.csv

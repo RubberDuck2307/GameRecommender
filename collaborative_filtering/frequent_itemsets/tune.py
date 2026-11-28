@@ -1,6 +1,6 @@
 """Choice of the parameters of the association-rule recommender on VALIDATION players.
 
-Same tuning protocol as the LSH user-user model (simple_user_user/tune_model.py): the players are drawn with
+Same tuning protocol as the LSH user-user model (similar_items/tune_model.py): the players are drawn with
 validation_split (seed 1) among those that are NOT in the test split of evaluate.py (seed 0, 500 per slice), so the
 test players are never used to choose a parameter. 20% of their games are hidden, 10 games are recommended.
 
@@ -10,9 +10,9 @@ Tuned:
   - optionally min support (--min-support 0.01 0.02 0.03 0.05): the rules are mined again for each value.
 Selection: best mean (over the slices) of the primary metric, normalized hit-rate by default (as for the LSH model).
 
-Usage: python association_rules/tune.py
-       python association_rules/tune.py --min-support 0.01 0.02 0.03 0.05 --primary ndcg
-A results sheet is written to association_rules/reports/tune.md (--report to change it).
+Usage: python collaborative_filtering/frequent_itemsets/tune.py
+       python collaborative_filtering/frequent_itemsets/tune.py --min-support 0.01 0.02 0.03 0.05 --primary ndcg
+A results sheet is written to frequent_itemsets/reports/tune.md (--report to change it).
 """
 import argparse
 import sys
@@ -25,8 +25,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 if str(HERE.parent) not in sys.path:
     sys.path.insert(0, str(HERE.parent))
-from association_rules.evaluate import CLEAN_DATA, METRICS, evaluate_configs, lsh, parse_alpha  # noqa: E402
-from association_rules.model import (MAX_K, MIN_CONF, MIN_LIFT, MIN_SUPPORT, N_RECS,  # noqa: E402
+from frequent_itemsets.evaluate import CLEAN_DATA, METRICS, evaluate_configs, lsh, parse_alpha  # noqa: E402
+from frequent_itemsets.model import (MAX_K, MIN_CONF, MIN_LIFT, MIN_SUPPORT, N_RECS,  # noqa: E402
                                      PopularRecommender, RulesRecommender)
 
 DEFAULT_ALPHAS = [round(a, 1) for a in np.linspace(0, 1, 11)] + ["interest"]

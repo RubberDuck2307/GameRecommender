@@ -1,8 +1,8 @@
 """Association-rule recommender (frequent itemsets, A-Priori).
 
-Same interface as the LSH user-user model (SimpleUserUser in simple_user_user/model.py), so both are evaluated
+Same interface as the LSH user-user model (SimpleUserUser in similar_items/model.py), so both are evaluated
 with the same code: model.scores(games, exclude=None) -> (one score per game, info dict).
-Games are integer indices (columns of a CSR players x games matrix, as written by prepare_data_clean.py).
+Games are integer indices (columns of a CSR players x games matrix, as written by data_preparation/prepare_data.py).
 
 Pipeline (explained step by step in frequent_itemsets.ipynb):
   1. A-Priori (own implementation): pass 1 = single games, pass 2 = pairs with the triangular-matrix method,
@@ -14,8 +14,8 @@ Pipeline (explained step by step in frequent_itemsets.ipynb):
   4. fill=True: games without a fired rule get a tiny popularity score, so the list is completed with popular
      games (rule games always come first). fill=False: only rule games are recommended.
 
-Usage: python association_rules/model.py                       (first player with >= 3 games, with explanations)
-       python association_rules/model.py --user 76561197970982479 --alpha 0.8
+Usage: python collaborative_filtering/frequent_itemsets/model.py                       (first player with >= 3 games, with explanations)
+       python collaborative_filtering/frequent_itemsets/model.py --user 76561197970982479 --alpha 0.8
 """
 import argparse
 import collections
@@ -231,7 +231,7 @@ class PopularRecommender:
 
 def main():
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from association_rules.evaluate import CLEAN_DATA, GAMES, lsh
+    from frequent_itemsets.evaluate import CLEAN_DATA, GAMES, lsh
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--data", default=str(CLEAN_DATA))
     p.add_argument("--user", help="user_id of the player (default: first player with >= 3 played games)")

@@ -15,8 +15,7 @@ the report, with a short "Findings" cell under each analysis.
 | `model.py` | `apriori`, `RulesRecommender` (rules → ranked recommendations with explanations) and `PopularRecommender` |
 | `evaluate.py` | Evaluation with the shared protocol of the LSH model + NDCG@10, diversity and popularity; also a command-line script |
 | `tune.py` | Command-line validation of α and the minimum support |
-| `prepare_data_clean.py` | Data preparation: played games (playtime > 0), 74 non-game items removed, 15 companion entries merged |
-| `data/` | Output of `prepare_data_clean.py`: `steam_played_clean.npz` (players × games), `steam_games_clean.tsv` (index, appid, name), `cleaning_log.tsv` |
+| `../data/`, `../data_preparation/` | The data shared with the LSH user-user model: played games (playtime > 0), 74 non-game items removed, 15 companion entries merged (`steam_played.npz`, `steam_games.tsv`, `cleaning_log.tsv`) |
 | `figures/` | Figures used in the report |
 | `reports/` | Result tables written by the notebook and the scripts |
 
@@ -27,19 +26,19 @@ Requirements: Python 3.10+, `numpy`, `scipy`, `pandas`, `matplotlib`, `mlxtend`,
 
 ```bash
 pip install numpy scipy pandas matplotlib mlxtend jupyter
-jupyter notebook association_rules/frequent_itemsets.ipynb     # run from the repository root
+jupyter notebook collaborative_filtering/frequent_itemsets/frequent_itemsets.ipynb     # run from the repository root
 ```
 
-* The cleaned data is included in `data/`, so the notebook runs without the raw file.
+* The cleaned data is included in `../data/`, so the notebook runs without the raw file.
 * The evaluation reuses the protocol and the model of the **LSH user-user** folder (`load_data`, `holdout_split`,
-  `validation_split`, `SimpleUserUser`); `evaluate.py` looks for it in `LSH_DIR`.
+  `validation_split`, `SimpleUserUser`); `evaluate.py` loads it from `../similar_items/` (`LSH_DIR`).
 * A full run takes about 30 minutes, almost all of it in section 8 (validation of four minimum supports × 12 scores).
 * `reports/association_rules.csv` (all rules with appids, ~100 MB) is written by the notebook and is not in the repository.
 
-To rebuild `data/` from the raw data, put `australian_users_items.json` (UCSD Steam dataset) in the repository root and run
+To rebuild `../data/` from the raw data, put `australian_users_items.json` (UCSD Steam dataset) in the repository root and run
 
 ```bash
-python association_rules/prepare_data_clean.py --n-users 0
+python collaborative_filtering/data_preparation/prepare_data.py --n-users 0
 ```
 
 ## Main settings
