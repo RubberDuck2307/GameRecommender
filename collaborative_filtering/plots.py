@@ -3,6 +3,7 @@ except the most-popular baseline on the validation players, which takes a few se
 
 Figures (collaborative_filtering/figures/, .png and .pdf):
   comparison_by_slice      normalized hit-rate of the 3 methods per slice of library size (test players, 95% CI)
+  diversity_by_slice       distinct games recommended by the 3 methods per slice of library size (test players)
   paired_differences       similar items (LSH user-user) minus the other methods, player by player (test players, 95% CI)
   accuracy_vs_diversity    accuracy against diversity and popularity of the recommendations, for every k of
                            similar items (LSH user-user) and every alpha of frequent itemsets (validation players)
@@ -97,6 +98,32 @@ def comparison_by_slice():
     fig.legend(handles, labels, loc="lower center", ncols=3, fontsize=9)
     fig.tight_layout(rect=(0, 0.07, 1, 1))
     save(fig, "comparison_by_slice")
+
+
+def diversity_by_slice():
+    rows = read_csv(REPORTS / "compare.csv")
+    methods = [POPULAR, FREQUENT_ITEMSETS, SIMILAR_ITEMS]
+    slices = [r["slice"] for r in rows if r["method"] == methods[0] and r["slice"] != "mean"]
+    val = {(r["method"], r["slice"]): float(r["diversity"]) for r in rows}
+    fig, ax = plt.subplots(figsize=(8, 3.8))
+    x = np.arange(len(slices))
+    width = 0.26
+    for i, m in enumerate(methods):
+        y = [val[(m, s)] for s in slices]
+        # 2 px gap between adjacent bars: bars slightly narrower than their slot
+        bars = ax.bar(x + (i - 1) * width, y, width * 0.94, color=COLORS[m], label=m)
+        # the counts differ by a factor of more than 20: each bar carries its value
+        ax.bar_label(bars, [f"{v:.0f}" for v in y], padding=2, fontsize=8, color=TEXT2)
+    ax.set_xticks(x, [f"{SLICE_LABELS[s]} games" for s in slices])
+    ax.set_ylabel("distinct games recommended (test)")
+    ax.grid(axis="x", visible=False)
+    ax.set_ylim(0, max(val.values()) * 1.12)
+    ax.set_title("Diversity per library size (distinct games in the top-10 lists of 500 players)", loc="left")
+    # legend below the plot: the method names are long
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncols=3, fontsize=9)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    save(fig, "diversity_by_slice")
 
 
 def paired_differences():
@@ -304,6 +331,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     print("Writing figures to", FIG_DIR)
     comparison_by_slice()
+    diversity_by_slice()
     paired_differences()
     k_rows = read_csv(SI_REPORTS / "tune_k.csv")
     accuracy_vs_diversity(k_rows, popular_on_validation())
