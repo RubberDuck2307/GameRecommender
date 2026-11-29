@@ -58,6 +58,13 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+def chosen_k():
+    """Number of neighbors k of the LSH user-user model (K_NEIGHBORS in similar_items/model.py)."""
+    # frequent_itemsets.evaluate loads similar_items/model.py under the module name "model"
+    from frequent_itemsets.evaluate import lsh  # noqa: F401
+    return sys.modules["model"].K_NEIGHBORS
+
+
 def save(fig, name):
     FIG_DIR.mkdir(exist_ok=True)
     for ext in ("png", "pdf"):
@@ -151,14 +158,15 @@ def accuracy_vs_diversity(k_rows, popular):
         ax.plot(popular[popkey], popular["nrecall"], "X", color=COLORS[POPULAR], markersize=9,
                 label="most popular")
         # selective direct labels: a few k and α values, the chosen ones in bold (offsets avoid the plateau points)
-        k_offsets = {"10": (6, -4), "30": (6, -12), "200": (0, -16), "800": (-6, 8)}
+        ck = str(chosen_k())
+        k_offsets = {"10": (6, -4), "30": (6, -12), ck: (0, -16), "800": (-6, 8)}
         for r, xv, yv in zip(uu, xu, yu):
             if r["k"] in k_offsets:
                 dx, dy = k_offsets[r["k"]]
                 ax.annotate(f"k={r['k']}", (xv, yv), textcoords="offset points", xytext=(dx, dy), fontsize=8,
-                            color=TEXT, ha="center" if r["k"] in ("200", "800") else "left",
-                            fontweight="bold" if r["k"] == "200" else "normal")
-                if r["k"] == "200":
+                            color=TEXT, ha="center" if r["k"] in (ck, "800") else "left",
+                            fontweight="bold" if r["k"] == ck else "normal")
+                if r["k"] == ck:
                     ax.plot(xv, yv, "o", markersize=11, markerfacecolor="none", markeredgecolor=TEXT,
                             markeredgewidth=1.3)
         for r, xv, yv in zip(rules, xr, yr):
@@ -194,13 +202,13 @@ def k_sensitivity(k_rows):
             (axes[1], "mean diversity", "distinct games recommended", "Diversity (mean per slice)")]:
         y = [float(r[col]) for r in rows]
         ax.plot(k, y, "-o", color=COLORS[SIMILAR_ITEMS])
-        i = k.index(200)
+        i = k.index(chosen_k())
         ax.plot(k[i], y[i], "o", markersize=11, markerfacecolor="none", markeredgecolor=TEXT, markeredgewidth=1.5)
-        ax.annotate("k = 200 (chosen)", (k[i], y[i]), textcoords="offset points", xytext=(8, -14 if col ==
+        ax.annotate(f"k = {k[i]} (chosen)", (k[i], y[i]), textcoords="offset points", xytext=(8, -14 if col ==
                     "mean nrecall" else 8), fontsize=8, color=TEXT)
         ax.set_xscale("log")
         # labeled ticks only where they do not collide on the log scale
-        ticks = [v for v in k if v in (10, 20, 50, 100, 200, 500)]
+        ticks = [v for v in k if v in (10, 20, 50, 150, 500)]
         ax.set_xticks(ticks, [str(v) for v in ticks])
         ax.minorticks_off()
         ax.set_xlabel("number of neighbors k (log scale)")

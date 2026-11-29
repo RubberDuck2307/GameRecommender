@@ -1,27 +1,27 @@
-70912 players; model: w = idf, λ = 7.5, k = 200, MIN_GAMES = 3; queries per slice: 2-4: 200, 5-9: 200, 10-19: 200, 20-49: 200, 50-: 200
-  LSH 60 hashes, 60 bands x 1 rows, max bucket 5000: build 1.8 s, query 15.23 ms
-  LSH 60 hashes, 30 bands x 2 rows, max bucket 5000: build 1.5 s, query 1.60 ms
-  LSH 60 hashes, 20 bands x 3 rows, max bucket 5000: build 1.4 s, query 0.61 ms
-  LSH 120 hashes, 120 bands x 1 rows, max bucket 5000: build 2.8 s, query 20.34 ms
-  LSH 120 hashes, 60 bands x 2 rows, max bucket 5000: build 2.5 s, query 3.43 ms
-  LSH 120 hashes, 40 bands x 3 rows, max bucket 5000: build 2.3 s, query 0.96 ms
-  LSH 120 hashes, 30 bands x 4 rows, max bucket 5000: build 2.4 s, query 0.58 ms
-  LSH 240 hashes, 120 bands x 2 rows, max bucket 5000: build 5.0 s, query 6.33 ms
-  LSH 240 hashes, 80 bands x 3 rows, max bucket 5000: build 4.7 s, query 1.57 ms
-  LSH 240 hashes, 60 bands x 4 rows, max bucket 5000: build 4.4 s, query 1.40 ms
+70912 players; model: w = idf, λ = 7.5, k = 150, MIN_GAMES = 3; queries per slice: 2-4: 200, 5-9: 200, 10-19: 200, 20-49: 200, 50-: 200
+  LSH 60 hashes, 60 bands x 1 rows, max bucket 5000: build 1.8 s, query 15.63 ms
+  LSH 60 hashes, 30 bands x 2 rows, max bucket 5000: build 1.6 s, query 1.41 ms
+  LSH 60 hashes, 20 bands x 3 rows, max bucket 5000: build 1.3 s, query 0.55 ms
+  LSH 120 hashes, 120 bands x 1 rows, max bucket 5000: build 2.7 s, query 18.63 ms
+  LSH 120 hashes, 60 bands x 2 rows, max bucket 5000: build 2.3 s, query 2.98 ms
+  LSH 120 hashes, 40 bands x 3 rows, max bucket 5000: build 2.3 s, query 0.83 ms
+  LSH 120 hashes, 30 bands x 4 rows, max bucket 5000: build 2.2 s, query 0.57 ms
+  LSH 240 hashes, 120 bands x 2 rows, max bucket 5000: build 4.6 s, query 5.61 ms
+  LSH 240 hashes, 80 bands x 3 rows, max bucket 5000: build 4.1 s, query 1.28 ms
+  LSH 240 hashes, 60 bands x 4 rows, max bucket 5000: build 3.8 s, query 0.77 ms
 
   configuration                                         recall  min sl.    hit   cands  query ms  total s
-  exact (brute force)                                   100.0%   100.0%  0.659   46787      8.61      588  <== selected
-  LSH 60 hashes, 60 bands x 1 rows, max bucket 5000      99.3%    98.8%  0.658   18534     15.23     1041
-  LSH 60 hashes, 30 bands x 2 rows, max bucket 5000      46.8%    34.6%  0.642    1406      1.60      111
-  LSH 60 hashes, 20 bands x 3 rows, max bucket 5000       9.0%     3.6%  0.503      68      0.61       43
-  LSH 120 hashes, 120 bands x 1 rows, max bucket 5000    99.9%    99.8%  0.659   24205     20.34     1391
-  LSH 120 hashes, 60 bands x 2 rows, max bucket 5000     70.6%    62.9%  0.649    3185      3.43      237
-  LSH 120 hashes, 40 bands x 3 rows, max bucket 5000     19.1%    10.7%  0.588     251      0.96       68
-  LSH 120 hashes, 30 bands x 4 rows, max bucket 5000      4.6%     1.2%  0.351      22      0.58       42
-  LSH 240 hashes, 120 bands x 2 rows, max bucket 5000    87.3%    83.9%  0.658    5819      6.33      437  (current)
-  LSH 240 hashes, 80 bands x 3 rows, max bucket 5000     29.9%    19.3%  0.621     491      1.57      112
-  LSH 240 hashes, 60 bands x 4 rows, max bucket 5000      7.2%     2.0%  0.457      37      1.40      100
+  exact (brute force)                                   100.0%   100.0%  0.651   46787      8.46      577  <== selected
+  LSH 60 hashes, 60 bands x 1 rows, max bucket 5000      99.4%    98.9%  0.652   18534     15.63     1069
+  LSH 60 hashes, 30 bands x 2 rows, max bucket 5000      49.9%    36.1%  0.642    1406      1.41       98
+  LSH 60 hashes, 20 bands x 3 rows, max bucket 5000      10.5%     3.9%  0.504      68      0.55       39
+  LSH 120 hashes, 120 bands x 1 rows, max bucket 5000    99.9%    99.8%  0.651   24205     18.63     1274
+  LSH 120 hashes, 60 bands x 2 rows, max bucket 5000     73.4%    64.6%  0.648    3185      2.98      206
+  LSH 120 hashes, 40 bands x 3 rows, max bucket 5000     21.4%    11.4%  0.592     251      0.83       59
+  LSH 120 hashes, 30 bands x 4 rows, max bucket 5000      5.5%     1.4%  0.351      22      0.57       41
+  LSH 240 hashes, 120 bands x 2 rows, max bucket 5000    89.1%    85.3%  0.650    5819      5.61      388  (current)
+  LSH 240 hashes, 80 bands x 3 rows, max bucket 5000     33.2%    20.7%  0.623     491      1.28       92
+  LSH 240 hashes, 60 bands x 4 rows, max bucket 5000      8.6%     2.2%  0.459      37      0.77       56
 
   Selected: exact (brute force) -> fastest of the 3 configurations with recall@k >= 90.0% in every slice
 

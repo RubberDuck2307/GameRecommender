@@ -43,9 +43,10 @@ WEIGHTING = "idf"
 # λ: penalty of the similarity used to rank the candidates (not used in the buckets).
 # tune_model.py: λ = 0, 2 or 7.5 are not significantly different at k = 300; 7.5 gives more varied recommendations
 LAMBDA = 7.5
-# k: neighbors used to recommend. tune_model.py: best at k = 300 (no gain at 500 or 800), but k = 200 is only
-# 0.003 below on the test players and recommends about 10% more distinct games (327 vs 297)
-K_NEIGHBORS = 200
+# k: neighbors used to recommend. tune_model.py (validation): the accuracy is flat from k = 150 to 800
+# (differences of ±0.002, below the noise) while the variety of the recommendations keeps falling as k grows,
+# so the smallest k of the plateau is kept (k = 150: 0.356, 348 distinct games per slice; k = 200: 0.354, 326)
+K_NEIGHBORS = 150
 # length of the MinHash signatures
 N_HASHES = 240
 # bands of r = 2 rows (tune_lsh.py: most of the exact neighbors and almost all of their similarity,

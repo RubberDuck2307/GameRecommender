@@ -1,34 +1,34 @@
 metric,A,B,slice,difference,ci_low,ci_high
-nrecall,similar items (LSH user-user),frequent itemsets (association rules),2-4,0.1560,0.1113,0.2007
-nrecall,similar items (LSH user-user),frequent itemsets (association rules),5-9,0.1200,0.0814,0.1586
-nrecall,similar items (LSH user-user),frequent itemsets (association rules),10-19,0.0393,0.0165,0.0622
-nrecall,similar items (LSH user-user),frequent itemsets (association rules),20-49,0.0250,0.0099,0.0402
-nrecall,similar items (LSH user-user),frequent itemsets (association rules),50-,0.0298,0.0157,0.0439
-nrecall,similar items (LSH user-user),frequent itemsets (association rules),mean,0.0740,0.0607,0.0874
-nrecall,similar items (LSH user-user),most popular,2-4,0.1120,0.0757,0.1483
-nrecall,similar items (LSH user-user),most popular,5-9,0.1340,0.0940,0.1740
-nrecall,similar items (LSH user-user),most popular,10-19,0.0920,0.0673,0.1167
-nrecall,similar items (LSH user-user),most popular,20-49,0.0809,0.0648,0.0970
-nrecall,similar items (LSH user-user),most popular,50-,0.1056,0.0904,0.1208
-nrecall,similar items (LSH user-user),most popular,mean,0.1049,0.0922,0.1176
+nrecall,similar items (LSH user-user),frequent itemsets (association rules),2-4,0.1580,0.1125,0.2035
+nrecall,similar items (LSH user-user),frequent itemsets (association rules),5-9,0.1060,0.0673,0.1447
+nrecall,similar items (LSH user-user),frequent itemsets (association rules),10-19,0.0350,0.0123,0.0577
+nrecall,similar items (LSH user-user),frequent itemsets (association rules),20-49,0.0239,0.0090,0.0389
+nrecall,similar items (LSH user-user),frequent itemsets (association rules),50-,0.0268,0.0127,0.0409
+nrecall,similar items (LSH user-user),frequent itemsets (association rules),mean,0.0699,0.0565,0.0834
+nrecall,similar items (LSH user-user),most popular,2-4,0.1140,0.0775,0.1505
+nrecall,similar items (LSH user-user),most popular,5-9,0.1200,0.0798,0.1602
+nrecall,similar items (LSH user-user),most popular,10-19,0.0877,0.0631,0.1122
+nrecall,similar items (LSH user-user),most popular,20-49,0.0798,0.0638,0.0957
+nrecall,similar items (LSH user-user),most popular,50-,0.1026,0.0872,0.1180
+nrecall,similar items (LSH user-user),most popular,mean,0.1008,0.0881,0.1135
 nrecall,frequent itemsets (association rules),most popular,2-4,-0.0440,-0.0899,0.0019
 nrecall,frequent itemsets (association rules),most popular,5-9,0.0140,-0.0234,0.0514
 nrecall,frequent itemsets (association rules),most popular,10-19,0.0527,0.0336,0.0718
 nrecall,frequent itemsets (association rules),most popular,20-49,0.0559,0.0442,0.0675
 nrecall,frequent itemsets (association rules),most popular,50-,0.0758,0.0655,0.0861
 nrecall,frequent itemsets (association rules),most popular,mean,0.0309,0.0180,0.0437
-ndcg,similar items (LSH user-user),frequent itemsets (association rules),2-4,0.1013,0.0730,0.1295
-ndcg,similar items (LSH user-user),frequent itemsets (association rules),5-9,0.0632,0.0385,0.0879
-ndcg,similar items (LSH user-user),frequent itemsets (association rules),10-19,0.0311,0.0118,0.0505
-ndcg,similar items (LSH user-user),frequent itemsets (association rules),20-49,0.0227,0.0073,0.0381
-ndcg,similar items (LSH user-user),frequent itemsets (association rules),50-,0.0283,0.0114,0.0452
-ndcg,similar items (LSH user-user),frequent itemsets (association rules),mean,0.0493,0.0397,0.0589
-ndcg,similar items (LSH user-user),most popular,2-4,0.0667,0.0405,0.0928
-ndcg,similar items (LSH user-user),most popular,5-9,0.0922,0.0659,0.1185
-ndcg,similar items (LSH user-user),most popular,10-19,0.0748,0.0530,0.0965
-ndcg,similar items (LSH user-user),most popular,20-49,0.0702,0.0527,0.0878
-ndcg,similar items (LSH user-user),most popular,50-,0.0999,0.0811,0.1187
-ndcg,similar items (LSH user-user),most popular,mean,0.0808,0.0707,0.0908
+ndcg,similar items (LSH user-user),frequent itemsets (association rules),2-4,0.0976,0.0698,0.1254
+ndcg,similar items (LSH user-user),frequent itemsets (association rules),5-9,0.0587,0.0340,0.0835
+ndcg,similar items (LSH user-user),frequent itemsets (association rules),10-19,0.0314,0.0115,0.0513
+ndcg,similar items (LSH user-user),frequent itemsets (association rules),20-49,0.0223,0.0068,0.0377
+ndcg,similar items (LSH user-user),frequent itemsets (association rules),50-,0.0244,0.0075,0.0413
+ndcg,similar items (LSH user-user),frequent itemsets (association rules),mean,0.0469,0.0373,0.0565
+ndcg,similar items (LSH user-user),most popular,2-4,0.0631,0.0372,0.0890
+ndcg,similar items (LSH user-user),most popular,5-9,0.0877,0.0614,0.1140
+ndcg,similar items (LSH user-user),most popular,10-19,0.0750,0.0528,0.0972
+ndcg,similar items (LSH user-user),most popular,20-49,0.0698,0.0522,0.0874
+ndcg,similar items (LSH user-user),most popular,50-,0.0960,0.0770,0.1150
+ndcg,similar items (LSH user-user),most popular,mean,0.0783,0.0683,0.0884
 ndcg,frequent itemsets (association rules),most popular,2-4,-0.0346,-0.0692,0.0001
 ndcg,frequent itemsets (association rules),most popular,5-9,0.0290,-0.0005,0.0585
 ndcg,frequent itemsets (association rules),most popular,10-19,0.0436,0.0244,0.0628

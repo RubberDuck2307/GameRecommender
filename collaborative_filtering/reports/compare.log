@@ -2,8 +2,8 @@
 Test players per slice: 2-4: 500, 5-9: 500, 10-19: 500, 20-49: 500, 50-: 500
 
 evaluated most popular (1 s): normalized hit-rate 0.255, NDCG@10 0.209, diversity 23
-evaluated frequent itemsets (association rules) (113 s): normalized hit-rate 0.285, NDCG@10 0.241, diversity 95
-evaluated similar items (LSH user-user) (27 s): normalized hit-rate 0.359, NDCG@10 0.290, diversity 327
+evaluated frequent itemsets (association rules) (86 s): normalized hit-rate 0.285, NDCG@10 0.241, diversity 95
+evaluated similar items (LSH user-user) (14 s): normalized hit-rate 0.355, NDCG@10 0.287, diversity 351
 
 Results sheet written to C:\Users\kodja\Documents\DTU\computational_tools_for_data_science\GameRecommender\collaborative_filtering\reports\compare.md
 Results saved to C:\Users\kodja\Documents\DTU\computational_tools_for_data_science\GameRecommender\collaborative_filtering\reports\compare.csv

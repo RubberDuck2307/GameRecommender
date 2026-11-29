@@ -1,6 +1,6 @@
 # LSH user-user model (buckets without λ): offline evaluation
 
-Generated on 2026-11-28 21:45.
+Generated on 2026-11-29 14:09.
 
 ## Setup
 
@@ -9,8 +9,8 @@ Generated on 2026-11-28 21:45.
 - 20% of each evaluated player's played games are hidden (at least 1) and removed from the data before the model is built (seed 0)
 - 10 recommendations per player; a hit = a recommended game that was hidden; normalized hit-rate = hits / min(10, number of hidden games)
 - LSH: 240 hashes, 120 bands; indexed players: at least 3 games
-- index built with w = idf: 62857 indexed players, 20 s; largest bucket 10122, buckets > 5000: 2
-- index built with w = count: 62857 indexed players, 6 s; largest bucket 12243, buckets > 5000: 12
+- index built with w = idf: 62857 indexed players, 4 s; largest bucket 10122, buckets > 5000: 2
+- index built with w = count: 62857 indexed players, 5 s; largest bucket 12243, buckets > 5000: 12
 
 ## Metrics
 
@@ -28,34 +28,34 @@ No reco is split by cause: *no band* = no band matches any indexed player; *big 
 
 | configuration | normalized hit-rate | hit-rate | precision@10 | recall@10 | no reco | no band | big buckets | nothing new | diversity | time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| w = idf, λ = 7.5, k = 200, max bucket = 5000 | 0.466 ± 0.044 | 0.466 ± 0.044 | 0.047 | 0.466 | 0.0% | 0.0% | 0.0% | 0.0% | 293 | 35 |
-| w = count, λ = 7.5, k = 200, max bucket = 5000 | 0.460 ± 0.044 | 0.460 ± 0.044 | 0.046 | 0.460 | 0.2% | 0.2% | 0.0% | 0.0% | 177 | 84 |
+| w = idf, λ = 7.5, k = 150, max bucket = 5000 | 0.468 ± 0.044 | 0.468 ± 0.044 | 0.047 | 0.468 | 0.0% | 0.0% | 0.0% | 0.0% | 303 | 14 |
+| w = count, λ = 7.5, k = 150, max bucket = 5000 | 0.460 ± 0.044 | 0.460 ± 0.044 | 0.046 | 0.460 | 0.2% | 0.2% | 0.0% | 0.0% | 185 | 23 |
 
 ## Slice 5-9 played games (500 players)
 
 | configuration | normalized hit-rate | hit-rate | precision@10 | recall@10 | no reco | no band | big buckets | nothing new | diversity | time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| w = idf, λ = 7.5, k = 200, max bucket = 5000 | 0.422 ± 0.043 | 0.422 ± 0.043 | 0.042 | 0.422 | 0.0% | 0.0% | 0.0% | 0.0% | 261 | 35 |
-| w = count, λ = 7.5, k = 200, max bucket = 5000 | 0.408 ± 0.043 | 0.408 ± 0.043 | 0.041 | 0.408 | 0.0% | 0.0% | 0.0% | 0.0% | 129 | 84 |
+| w = idf, λ = 7.5, k = 150, max bucket = 5000 | 0.408 ± 0.043 | 0.408 ± 0.043 | 0.041 | 0.408 | 0.0% | 0.0% | 0.0% | 0.0% | 279 | 14 |
+| w = count, λ = 7.5, k = 150, max bucket = 5000 | 0.396 ± 0.043 | 0.396 ± 0.043 | 0.040 | 0.396 | 0.0% | 0.0% | 0.0% | 0.0% | 140 | 23 |
 
 ## Slice 10-19 played games (500 players)
 
 | configuration | normalized hit-rate | hit-rate | precision@10 | recall@10 | no reco | no band | big buckets | nothing new | diversity | time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| w = idf, λ = 7.5, k = 200, max bucket = 5000 | 0.319 ± 0.027 | 0.596 ± 0.043 | 0.079 | 0.319 | 0.0% | 0.0% | 0.0% | 0.0% | 285 | 35 |
-| w = count, λ = 7.5, k = 200, max bucket = 5000 | 0.298 ± 0.026 | 0.570 ± 0.043 | 0.074 | 0.298 | 0.0% | 0.0% | 0.0% | 0.0% | 127 | 84 |
+| w = idf, λ = 7.5, k = 150, max bucket = 5000 | 0.314 ± 0.027 | 0.592 ± 0.043 | 0.078 | 0.314 | 0.0% | 0.0% | 0.0% | 0.0% | 317 | 14 |
+| w = count, λ = 7.5, k = 150, max bucket = 5000 | 0.296 ± 0.026 | 0.568 ± 0.043 | 0.074 | 0.296 | 0.0% | 0.0% | 0.0% | 0.0% | 137 | 23 |
 
 ## Slice 20-49 played games (500 players)
 
 | configuration | normalized hit-rate | hit-rate | precision@10 | recall@10 | no reco | no band | big buckets | nothing new | diversity | time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| w = idf, λ = 7.5, k = 200, max bucket = 5000 | 0.277 ± 0.017 | 0.850 ± 0.031 | 0.167 | 0.277 | 0.0% | 0.0% | 0.0% | 0.0% | 334 | 35 |
-| w = count, λ = 7.5, k = 200, max bucket = 5000 | 0.264 ± 0.017 | 0.810 ± 0.034 | 0.160 | 0.264 | 0.0% | 0.0% | 0.0% | 0.0% | 153 | 84 |
+| w = idf, λ = 7.5, k = 150, max bucket = 5000 | 0.276 ± 0.017 | 0.842 ± 0.032 | 0.166 | 0.276 | 0.0% | 0.0% | 0.0% | 0.0% | 364 | 14 |
+| w = count, λ = 7.5, k = 150, max bucket = 5000 | 0.266 ± 0.017 | 0.826 ± 0.033 | 0.161 | 0.266 | 0.0% | 0.0% | 0.0% | 0.0% | 165 | 23 |
 
 ## Slice 50- played games (500 players)
 
 | configuration | normalized hit-rate | hit-rate | precision@10 | recall@10 | no reco | no band | big buckets | nothing new | diversity | time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| w = idf, λ = 7.5, k = 200, max bucket = 5000 | 0.313 ± 0.014 | 0.976 ± 0.013 | 0.313 | 0.182 | 0.0% | 0.0% | 0.0% | 0.0% | 463 | 35 |
-| w = count, λ = 7.5, k = 200, max bucket = 5000 | 0.304 ± 0.015 | 0.954 ± 0.018 | 0.304 | 0.171 | 0.0% | 0.0% | 0.0% | 0.0% | 170 | 84 |
+| w = idf, λ = 7.5, k = 150, max bucket = 5000 | 0.310 ± 0.014 | 0.970 ± 0.015 | 0.310 | 0.180 | 0.0% | 0.0% | 0.0% | 0.0% | 493 | 14 |
+| w = count, λ = 7.5, k = 150, max bucket = 5000 | 0.309 ± 0.015 | 0.956 ± 0.018 | 0.309 | 0.173 | 0.0% | 0.0% | 0.0% | 0.0% | 187 | 23 |
 
