@@ -4,15 +4,14 @@ Implementation of Malkov & Yashunin, "Efficient and robust approximate nearest
 neighbor search using Hierarchical Navigable Small World graphs"
 (arXiv:1603.09320). Algorithm numbers below refer to that paper.
 
-Idea in one paragraph: the bottom layer (layer 0) is a navigable small-world
-graph containing every item, exactly like src/nsw.py. On top of it sit layers
-with fewer and fewer items: each item is copied to layer 1 with probability
-about 1/M, to layer 2 with probability about 1/M^2, and so on. Upper layers are
-sparse, so their links span long distances ("highways"). A search enters at the
-top, moves greedily towards the query on each layer, and uses the best node
-found as the starting point one layer down, finishing with a wide search on
-layer 0. Starting near the answer means few steps are needed on the dense
-bottom layer, so the work per query grows roughly with log(n) instead of n.
+How it works: layer 0 is a navigable small-world graph with every item, the
+same as src/nsw.py. Above it are layers with fewer and fewer items: an item is
+also put on layer 1 with probability about 1/M, on layer 2 with probability
+about 1/M^2, and so on. The upper layers have few nodes, so their links are
+long. A search starts at the top, moves greedily towards the query on each
+layer, and starts the next layer down from the best node it found. On layer 0
+it does a wider search (width ef). Because it reaches layer 0 close to the
+answer, the work per query grows roughly with log(n) instead of n.
 
 Parameters:
     M               links per node on layers >= 1 (layer 0 allows 2M)

@@ -1,9 +1,9 @@
-"""(Brute-force) Nearest-Neighbour Search over game vectors.
+"""Exact (brute-force) nearest-neighbour search over game vectors.
 
-This is the ground truth for the HNSW index: it compares a query with every
-stored vector, so its answers are always correct, but each query costs O(n * d)
-(n vectors, d dimensions). HNSW will be judged by how close it gets to these
-answers (recall@k) and how much faster it is.
+The query is compared with every stored vector, so the result is always
+correct, but each query costs O(n * d) for n vectors with d dimensions.
+We use it as the ground truth for NSW and HNSW (recall@k) and as the
+baseline for how much work they save.
 
 Usage:
     index = BruteForceIndex(metric="cosine").fit(vectors, ids=appids)
@@ -22,10 +22,8 @@ class BruteForceIndex:
     cosine distance    = 1 - cos(angle)   in [0, 2]; 0 means same direction
     euclidean distance = ||a - b||        in [0, inf)
 
-    Cosine compares the shape of two profiles (which aspects dominate),
-    ignoring overall magnitude. 
-    
-    Euclidean also counts magnitude differences.
+    Cosine compares which aspects stand out in two profiles and ignores the
+    overall size of the vectors. Euclidean also counts differences in size.
     """
 
     def __init__(self, metric: str = "cosine"):
