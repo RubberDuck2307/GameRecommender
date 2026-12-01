@@ -2,69 +2,68 @@
 
 GAMEPLAY_ASPECTS = {
     "combat": [
-        "combat", "melee", "fighting", "weapons", "parry", "parrying",
-        "blocking", "dodging", "combos", "duels", "brawling",
+        "combat", "melee", "fighting", "weapons", "parry",
+        "blocking", "dodging", "combos", "duels",
     ],
     "shooting": [
-        "shooting", "gunplay", "guns", "gun", "firearms", "aiming", "recoil", "reload",
-        "reloading", "ammo", "sniping", "headshots",
+        "shooting", "gunplay", "guns", "gun", "firearms", "aiming", "ammo",
     ],
     "stealth": [
-        "stealth", "sneaking", "sneak", "sneaky", "undetected", "concealment",
-        "disguises", "infiltration", "pickpocketing", "lockpicking",
+        "stealth", "sneaking", "sneak", "sneaky",
+        "infiltration", "pickpocketing",
     ],
     "platforming": [
         "platforming", "platformer", "platformers", "jumping", "jumps", "parkour",
-        "wallrunning", "grappling", "climbing", "mantling",
+         "grappling", "climbing",
     ],
     "survival": [
-        "survival", "surviving", "hunger", "starvation", "thirst", "shelter",
-        "scavenging", "foraging", "hypothermia", "dehydration",
+        "survival", "surviving", "hunger", "starvation", "shelter",
+        "scavenging",
     ],
     "crafting": [
-        "crafting", "craft", "recipes", "recipe", "blueprints", "smithing",
-        "blacksmithing", "alchemy", "smelting", "forging", "crafting system",
+        "crafting", "craft", "recipes", "recipe", "blueprints", "alchemy",
     ],
     "sports": [
         "sport", "sports", "football", "soccer", "basketball", "tennis", "golf", "racing",
-        "career mode",
+        "career mode", "car"
     ],
     "strategy": ["strategy", "tactics", "tactical", "planning", "turns", "turn based", "tech tree"],
     "building": [
-        "building", "construction", "base", "factories", "automation", "base building", "city builder",
+        "building", "construction", "base", "factories", "automation", "city builder",
     ],
-    "horror": ["horror game", "horror", "scary", "jump scares", "creepy", "spooky", "fear", "terror", "survival horror", "resident evil", "zombies", "psychological"],
+    "cards": ["cards", "deck building", "deckbuilder", "ccg", "card"],
+    "horror": ["horror", "scary", "jump scares", "creepy", "fear", "terror", "zombies"],
     "open_world": [
-        "open world", "location", "locations", "exploration", "explorations",
-        "explore", "exploring", "side quest", "side quests",
+        "open world", "location", "locations", "explorations",
+        "explore", "exploring", "side quests", "fast travel"
     ],
+    "puzzles": ["puzzle", "puzzles", "logic", "riddles", "solve"],
 }
 
 ASPECTS = {
     **GAMEPLAY_ASPECTS,
     "story": [
         "story", "plot", "narrative", "writing", "dialogue", "characters", "character",
-        "quests", "quest", "ending", "lore", "cliché", "twists", "choices", "decision",
-        "decisions", "backstory", "worldbuilding", "storytelling", "dialogues",
-        "personalities",
+        "quests", "quest", "ending", "lore", "choices", "decision",
+        "decisions", "storytelling",
+
     ],
     "graphics": [
         "graphics", "visuals", "textures", "lighting", "animation", "animations", "art",
-        "scenery", "views", "effects", "cutscenes", "cutscene", "cinematics",
-        "aesthetics", "pixel", "texture",
+        "scenery", "views", "effects", "cutscenes", "cutscene","pixel",
     ],
     "audio": [
-        "audio", "sound", "sounds", "music", "soundtrack", "voice", "eargasm",
-        "ambient", "songs", "soundtracks", "voice acting",
+        "audio", "sound", "sounds", "music", "soundtrack", "voice",
+        "songs" ,
     ],
     "performance": [
-        "performance", "optimization", "fps", "framerate", "stuttering", "lag", "bugs",
-        "bug", "crashes", "crash", "loading", "stutters", "freeze", "freezes",
-        "glitches", "glitch", "stability",
+        "performance", "optimization", "fps", "framerate" , "lag", "bugs",
+        "bug", "crashes", "crash", "loading", "freeze",
+        "glitches", "glitch",
     ],
     "multiplayer": [
-        "multiplayer", "friends", "server", "servers", "hackers", "online", "coop", "pvp",
-        "co op", "split screen", "anti cheat"
+        "multiplayer", "friends", "server", "servers", "online", "coop", "pvp",
+        "co op"
     ],
-    "modding": ["mod", "mods", "modding", "workshop"],
+    "modding": ["mod", "mods", "modding", "workshop", "nexus"],
 }
