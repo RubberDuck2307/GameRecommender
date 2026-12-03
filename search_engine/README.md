@@ -22,7 +22,8 @@ jupyter notebook search_engine/search_engine.ipynb
 | `notebooks/similarity_search/` | Step-by-step versions of the search experiments: `brute_force_search`, `nsw_search`, `hnsw_search` |
  
 The notebooks in `notebooks/` are not needed to check the results. The review-analysis notebooks need the
-downloaded reviews in `data/reviews_extanded/`, which are not in git because of their size; they can be
-downloaded again with `notebooks/data/fetch_reviews_extanded.ipynb`. `genre_evaluation.ipynb` downloads the
-genres of every game from the Steam store, which takes a long time.
+downloaded reviews in repository-root `data/reviews_extanded/`. Extract all five `reviews_extanded_part_*.zip`
+archives into that same directory before running review analysis; together they contain the reviews and download metadata.
+The original files stay ignored by Git. Reviews can also be downloaded with `notebooks/data/fetch_reviews_extanded.ipynb`. `genre_evaluation.ipynb` downloads the
+genres of every game from the Steam store and caches them in repository-root `data/steam_genres/`, which takes a long time on the first run.
  
