@@ -1,6 +1,7 @@
 /.venv/
 /.idea/
-/data/reviews_extanded/
+/data/reviews_extanded/*
+!/data/reviews_extanded/reviews_extanded_part_*.zip
 /.gitignore
 /data/game_vectors_expanded.csv
 /data/game_vectors.csv
